@@ -23,8 +23,11 @@ Scan the QR code in the terminal to preview and test instantly using the Expo Go
 This project is configured with a complete GitHub CI/CD workflow, eliminating the need to set up an Android development environment locally!
 本專案已配置完整的 GitHub CI/CD 工作流程，不需在本機建置 Android 開發環境！
 
-Whenever a commit with a version tag is pushed, the GitHub server will automatically build the `.apk` file and publish it on the Releases page:
-只要發布包含版本號標籤 (Tag) 的提交，GitHub 伺服器就會自動幫您打包成 `.apk` 檔，並發布在 Releases 頁面：
+Whenever a commit with a version tag is pushed, the GitHub server will automatically build the `.apk` file and publish it on the Releases page.
+只要發布包含版本號標籤 (Tag) 的提交，GitHub 伺服器就會自動幫您打包成 `.apk` 檔，並發布在 Releases 頁面。
+
+Before tagging, bump `expo.version` and `android.versionCode` in `app.json` so the version matches the tag (e.g. `1.0.3` for `v1.0.3`). The workflow fails otherwise, because the app compares the latest release tag with its own version to show the update button.
+打標籤前，先把 `app.json` 的 `expo.version` 與 `android.versionCode` 改成和標籤一致（例如 `v1.0.3` 對應 `1.0.3`），否則工作流程會直接失敗：App 是拿最新 Release 的標籤和自己的版本比較，來決定要不要顯示更新按鈕。
 ```bash
 # Tag the current commit with v1.0.0 / 給當前進度打上 v1.0.0 標籤
 git tag v1.0.0
@@ -39,6 +42,9 @@ In about 3 minutes, you can download `Arknights-Gacha-Helper-v1.0.0.apk` from th
 
 The application requires fetching your authentication status on the official domain. We DO NOT persistently store your tokens on any third-party databases, and we DO NOT share your data with advertisers. For details, please review our full Privacy Policy at the related web repository.
 本應用程式需要讀取您於官方網域下的驗證狀態（Cookie / Role-Token）。我們絕不會將您的 Token 明文儲存於任何資料庫，亦不作其他無關用途或販售給第三方。詳細規範請參考主專案綁定的隱私權政策。
+
+On launch, the app queries the GitHub API once to check whether a newer release is available. GitHub can see your IP address for that request; nothing else is sent.
+App 啟動時會向 GitHub API 查詢一次是否有新版本，GitHub 會因此看到您的 IP 位址；除此之外不會傳送任何資料。
 
 ---
 

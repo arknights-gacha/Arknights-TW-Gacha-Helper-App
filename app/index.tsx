@@ -1,7 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { StyleSheet, Alert, BackHandler, View, Text, TouchableOpacity } from 'react-native';
+import { StyleSheet, Alert, BackHandler, View, Text, TouchableOpacity, Linking } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { checkForUpdate, AvailableUpdate } from '../lib/update-check';
 
 const INITIAL_URL = 'https://ak.gryphline.com/user/visit';
 const ENDPOINT_URL = 'https://arknights-txwy-gacha.web.app/login';
@@ -11,6 +12,18 @@ export default function Index() {
   const webviewRef = useRef(null);
   const [hasIntercepted, setHasIntercepted] = useState(false);
   const [currentScreen, setCurrentScreen] = useState('Home'); // 'Home' | 'Capture' | 'Website'
+  const [update, setUpdate] = useState<AvailableUpdate | null>(null);
+
+  // 啟動時查一次 GitHub Release，有新版本就在首頁多一個前往下載的按鈕
+  useEffect(() => {
+    let cancelled = false;
+    checkForUpdate().then((u) => {
+      if (!cancelled) setUpdate(u);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const backAction = () => {
@@ -203,6 +216,15 @@ export default function Index() {
         </View>
 
         <View style={styles.buttonContainer}>
+          {update && (
+            <TouchableOpacity
+              style={styles.updateButton}
+              onPress={() => Linking.openURL(update.url)}
+            >
+              <Text style={styles.updateButtonText}>有新版本 v{update.version}，前往下載</Text>
+            </TouchableOpacity>
+          )}
+
           <TouchableOpacity
             style={styles.primaryButton}
             onPress={() => {
@@ -318,6 +340,20 @@ const styles = StyleSheet.create({
   secondaryButtonText: {
     color: '#1bd1fe',
     fontSize: 18,
+    fontWeight: 'bold',
+    letterSpacing: 1,
+  },
+  updateButton: {
+    backgroundColor: 'rgba(255, 204, 51, 0.12)',
+    borderWidth: 1.5,
+    borderColor: '#ffcc33',
+    paddingVertical: 12,
+    borderRadius: 6,
+    alignItems: 'center',
+  },
+  updateButtonText: {
+    color: '#ffcc33',
+    fontSize: 16,
     fontWeight: 'bold',
     letterSpacing: 1,
   },

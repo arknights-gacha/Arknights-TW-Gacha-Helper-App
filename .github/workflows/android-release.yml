@@ -23,6 +23,15 @@ jobs:
           node-version: 20
           cache: 'npm'
 
+      - name: 🔎 Check tag matches app.json version
+        # App 啟動時拿最新 Release 的 tag 和打包進去的 app.json 版本比較，兩者不一致會讓 App 永遠以為有新版本
+        run: |
+          APP_VERSION=$(node -p "require('./app.json').expo.version")
+          if [ "v$APP_VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match app.json version $APP_VERSION. Bump expo.version and android.versionCode in app.json before tagging."
+            exit 1
+          fi
+
       - name: ⚙️ Setup Java
         uses: actions/setup-java@v4
         with:

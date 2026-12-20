@@ -9,7 +9,7 @@ const ENDPOINT_URL = 'https://arknights-txwy-gacha.web.app/login';
 const WEB_URL = 'https://arknights-txwy-gacha.web.app/';
 
 export default function Index() {
-  const webviewRef = useRef(null);
+  const webviewRef = useRef<any>(null);
   const [hasIntercepted, setHasIntercepted] = useState(false);
   const [currentScreen, setCurrentScreen] = useState('Home'); // 'Home' | 'Capture' | 'Website'
   const [update, setUpdate] = useState<AvailableUpdate | null>(null);
@@ -156,7 +156,7 @@ export default function Index() {
     true;
   `;
 
-  const onMessage = (event) => {
+  const onMessage = (event: any) => {
     if (currentScreen !== 'Capture') return;
 
     try {

@@ -11,7 +11,7 @@ const WEB_URL = 'https://arknights-txwy-gacha.web.app/';
 export default function Index() {
   const webviewRef = useRef<any>(null);
   const [hasIntercepted, setHasIntercepted] = useState(false);
-  const [currentScreen, setCurrentScreen] = useState('Home'); // 'Home' | 'Capture' | 'Website'
+  const [currentScreen, setCurrentScreen] = useState('Home'); // 'Home' | 'Capture' | 'Website' | 'Official'
   const [update, setUpdate] = useState<AvailableUpdate | null>(null);
 
   // 啟動時查一次 GitHub Release，有新版本就在首頁多一個前往下載的按鈕
@@ -241,6 +241,13 @@ export default function Index() {
           >
             <Text style={styles.secondaryButtonText}>前往分析網站</Text>
           </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.secondaryButton}
+            onPress={() => setCurrentScreen('Official')}
+          >
+            <Text style={styles.secondaryButtonText}>前往官方網站</Text>
+          </TouchableOpacity>
         </View>
       </View>
     );
@@ -263,8 +270,18 @@ export default function Index() {
       )}
 
       {currentScreen === 'Website' && (
-        <WebView 
-          source={{ uri: WEB_URL }} 
+        <WebView
+          source={{ uri: WEB_URL }}
+          style={styles.webview}
+          sharedCookiesEnabled={true}
+          thirdPartyCookiesEnabled={true}
+        />
+      )}
+
+      {/* 和抓取同一頁，但不注入腳本、不送到分析網站。要換帳號的人在這裡用官方的「退出登入」 */}
+      {currentScreen === 'Official' && (
+        <WebView
+          source={{ uri: INITIAL_URL }}
           style={styles.webview}
           sharedCookiesEnabled={true}
           thirdPartyCookiesEnabled={true}

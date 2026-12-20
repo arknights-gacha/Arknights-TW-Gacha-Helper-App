@@ -8,6 +8,7 @@ A mobile application built with React Native (Expo) to assist in extracting auth
 * Automatically loads the official login page. / 自動載入官方登入頁面
 * Uses an injected script to intercept and extract `ak-user-tw` and `X-Role-Token` from localStorage in the background. / 利用注入腳本背景攔截並提取 `ak-user-tw` 與 localStorage 的 `X-Role-Token`
 * Seamlessly generates a data form and POSTs it to the analyzer website, achieving a smooth one-click gacha record extraction experience on mobile. / 無縫生成資料表單並 POST 至分析網站，達成在手機上一鍵獲取抽卡紀錄的順暢體驗。
+* The 「前往官方網站」 button opens the official page without capturing anything, so you can log out there before switching accounts. / 「前往官方網站」只開官方頁面、不抓取紀錄，要切換帳號時可以在那裡登出。
 
 ## 🚀 Development & Execution / 開發與執行
 

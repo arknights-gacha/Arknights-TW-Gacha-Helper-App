@@ -3,6 +3,7 @@ import { StyleSheet, Alert, BackHandler, View, Text, TouchableOpacity, Linking }
 import { WebView } from 'react-native-webview';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { checkForUpdate, AvailableUpdate } from '../lib/update-check';
+import { googleLogin } from '../lib/google-login';
 
 const INITIAL_URL = 'https://ak.gryphline.com/user/visit';
 const ENDPOINT_URL = 'https://arknights-txwy-gacha.web.app/login';
@@ -157,10 +158,14 @@ export default function Index() {
   `;
 
   const onMessage = (event: any) => {
-    if (currentScreen !== 'Capture') return;
-
     try {
       const data = JSON.parse(event.nativeEvent.data);
+      if (data.type === 'GOOGLE_LOGIN') {
+        googleLogin(data.state, event.nativeEvent.url, (script) => webviewRef.current?.injectJavaScript(script));
+        return;
+      }
+      if (currentScreen !== 'Capture') return;
+
       if (data.type === 'TOKENS_STALE') {
         Alert.alert('登入狀態已過期', '已清除舊的登入資料，請在官方頁面重新登入。');
         return;
@@ -271,8 +276,10 @@ export default function Index() {
 
       {currentScreen === 'Website' && (
         <WebView
+          ref={webviewRef}
           source={{ uri: WEB_URL }}
           style={styles.webview}
+          onMessage={onMessage}
           sharedCookiesEnabled={true}
           thirdPartyCookiesEnabled={true}
         />

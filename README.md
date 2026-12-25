@@ -9,6 +9,7 @@ A mobile application built with React Native (Expo) to assist in extracting auth
 * Uses an injected script to intercept and extract `ak-user-tw` and `X-Role-Token` from localStorage in the background. / 利用注入腳本背景攔截並提取 `ak-user-tw` 與 localStorage 的 `X-Role-Token`
 * Seamlessly generates a data form and POSTs it to the analyzer website, achieving a smooth one-click gacha record extraction experience on mobile. / 無縫生成資料表單並 POST 至分析網站，達成在手機上一鍵獲取抽卡紀錄的順暢體驗。
 * The 「前往官方網站」 button opens the official page without capturing anything, so you can log out there before switching accounts. / 「前往官方網站」只開官方頁面、不抓取紀錄，要切換帳號時可以在那裡登出。
+* Locking your records, or opening locked ones, signs in to Google in a browser tab and then returns to the app. / 在 App 裡上鎖、或打開已上鎖的紀錄時，會開一個瀏覽器分頁登入 Google，登入完自動回到 App。
 
 ## 🚀 Development & Execution / 開發與執行
 
@@ -19,6 +20,9 @@ npm start
 ```
 Scan the QR code in the terminal to preview and test instantly using the Expo Go App on your mobile device.
 掃描終端機出現的 QR Code，即可透過手機上的 Expo Go App 進行即時預覽與測試。
+
+Google login needs an installed build: Expo Go can't receive the `gachaapp://` link that ends it.
+Google 登入要安裝打包好的 App 才能測：Expo Go 收不到登入結束時的 `gachaapp://` 網址。
 
 ### Automated Builds (GitHub Actions) / 自動化編譯
 This project is configured with a complete GitHub CI/CD workflow, eliminating the need to set up an Android development environment locally!

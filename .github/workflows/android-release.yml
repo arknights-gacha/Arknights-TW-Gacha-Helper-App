@@ -25,9 +25,11 @@ jobs:
 
       - name: 🔎 Check tag matches app.json version
         # App 啟動時拿最新 Release 的 tag 和打包進去的 app.json 版本比較，兩者不一致會讓 App 永遠以為有新版本
+        # 測試版的 tag 是版本後面加 -test.N（例如 v1.0.5-test.1），只比對 - 前面的部分
         run: |
           APP_VERSION=$(node -p "require('./app.json').expo.version")
-          if [ "v$APP_VERSION" != "$GITHUB_REF_NAME" ]; then
+          TAG_VERSION="${GITHUB_REF_NAME%%-*}"
+          if [ "v$APP_VERSION" != "$TAG_VERSION" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match app.json version $APP_VERSION. Bump expo.version and android.versionCode in app.json before tagging."
             exit 1
           fi
@@ -59,3 +61,6 @@ jobs:
           files: Arknights-Gacha-Helper-${{ github.ref_name }}.apk
           generate_release_notes: true
           name: Release ${{ github.ref_name }}
+          # 測試版發成預覽版、不設為 latest。App 檢查更新只看 latest，所以不會通知使用者
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          make_latest: ${{ contains(github.ref_name, '-') && 'false' || 'true' }}
